@@ -1,0 +1,6 @@
+/.impeccable/
+/config/*.sqlite
+/uploads/resumes/*
+!/uploads/resumes/.htaccess
+/.env
+/.env.*

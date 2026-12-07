@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" role="img" aria-labelledby="poster-title poster-desc">
+  <title id="poster-title">Your next move starts here</title>
+  <desc id="poster-desc">MPowerIn career poster in charcoal, green, and pale sage, showing a route through explore, prepare, and apply.</desc>
+  <rect width="1600" height="620" fill="#F1F4F0"/>
+  <text x="78" y="235" fill="#22333B" font-family="Manrope, Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="-4">Your next move</text>
+  <text x="78" y="337" fill="#52796F" font-family="Manrope, Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="-4">starts here.</text>
+  <text x="84" y="414" fill="#22333B" font-family="Manrope, Arial, sans-serif" font-size="27" font-weight="600">Explore roles. Build skills. Find direction.</text>
+  <rect x="800" y="28" width="772" height="564" rx="28" fill="#22333B"/>
+  <path d="M922 334 C1010 334 1057 198 1187 198 S1360 334 1450 334" fill="none" stroke="#CAD2C5" stroke-linecap="round" stroke-width="12"/>
+  <circle cx="922" cy="334" r="52" fill="#FFFFFF" stroke="#52796F" stroke-width="7"/>
+  <circle cx="1187" cy="198" r="52" fill="#FFFFFF" stroke="#52796F" stroke-width="7"/>
+  <circle cx="1450" cy="334" r="52" fill="#FFFFFF" stroke="#52796F" stroke-width="7"/>
+  <g fill="none" stroke="#22333B" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+    <circle cx="922" cy="322" r="13"/>
+    <path d="M900 360c3-14 11-21 22-21s19 7 22 21"/>
+    <rect x="1165" y="182" width="44" height="34" rx="4"/>
+    <path d="M1176 182v-9h22v9M1165 195h44"/>
+    <path d="M1432 334h35m-13-13 13 13-13 13"/>
+  </g>
+  <g fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="2">
+    <text x="922" y="425" text-anchor="middle">EXPLORE</text>
+    <text x="1187" y="289" text-anchor="middle">PREPARE</text>
+    <text x="1450" y="425" text-anchor="middle">APPLY</text>
+  </g>
+  <text x="1187" y="510" fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2" text-anchor="middle">IT  ·  NON-IT  ·  EVERY NEXT STEP</text>
+</svg>
