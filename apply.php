@@ -1,9 +1,7 @@
 <?php
 require_once __DIR__ . '/config/db.php';
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/includes/apply_session.php';
+require_once __DIR__ . '/includes/apply_helpers.php';
 
 $driver = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
 
@@ -117,18 +115,6 @@ foreach ($jobColumnDefinitions as $column => $definition) {
     }
 }
 
-if (!isset($_SESSION['apply_guest_key']) || !is_string($_SESSION['apply_guest_key'])) {
-    $_SESSION['apply_guest_key'] = bin2hex(random_bytes(32));
-}
-if (!isset($_SESSION['apply_csrf']) || !is_string($_SESSION['apply_csrf'])) {
-    $_SESSION['apply_csrf'] = bin2hex(random_bytes(32));
-}
-
-function applyEscape(mixed $value): string
-{
-    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
-
 function applyRedirect(string $anchor): void
 {
     header('Location: apply.php#' . $anchor);
@@ -138,78 +124,6 @@ function applyRedirect(string $anchor): void
 function applyFlash(string $type, string $message, string $anchor = 'profile'): void
 {
     $_SESSION['apply_flash'] = ['type' => $type, 'message' => $message, 'anchor' => $anchor];
-}
-
-function applyRequestString(array $source, string $key): string
-{
-    return isset($source[$key]) && is_string($source[$key]) ? trim($source[$key]) : '';
-}
-
-function applyFormatLpa(mixed $amount): string
-{
-    $formatted = number_format((float) $amount, 2, '.', '');
-    return rtrim(rtrim($formatted, '0'), '.');
-}
-
-function applySalaryLabel(array $job): string
-{
-    $minimum = $job['salary_min_lpa'] ?? null;
-    $maximum = $job['salary_max_lpa'] ?? null;
-
-    if ($minimum === null && $maximum === null) {
-        return 'Salary not disclosed';
-    }
-    if ($minimum !== null && $maximum !== null) {
-        return '₹' . applyFormatLpa($minimum) . '–' . applyFormatLpa($maximum) . ' LPA';
-    }
-    if ($minimum !== null) {
-        return 'From ₹' . applyFormatLpa($minimum) . ' LPA';
-    }
-    return 'Up to ₹' . applyFormatLpa($maximum) . ' LPA';
-}
-
-function applyRenderJobCard(array $job, string $extraClass = '', string $reason = ''): void
-{
-    ?>
-    <article class="apply-job-card <?= applyEscape($extraClass) ?>">
-        <div class="apply-job-card-top">
-            <span class="apply-company-mark" aria-hidden="true"><?= applyEscape(strtoupper(substr((string) ($job['company_name'] ?? 'M'), 0, 1))) ?></span>
-            <div class="apply-job-company">
-                <p><?= applyEscape($job['company_name'] ?: 'Company') ?></p>
-                <span><?= applyEscape($job['location'] ?: 'Location not specified') ?></span>
-            </div>
-            <?php if (!empty($job['is_featured'])): ?>
-                <span class="apply-featured-tag">Featured</span>
-            <?php endif; ?>
-        </div>
-        <h3><?= applyEscape($job['title']) ?></h3>
-        <?php if ($reason !== ''): ?>
-            <p class="apply-job-reason"><?= applyEscape($reason) ?></p>
-        <?php endif; ?>
-        <p class="apply-job-salary"><?= applyEscape(applySalaryLabel($job)) ?></p>
-        <div class="apply-job-tags">
-            <?php if (!empty($job['job_type'])): ?><span><?= applyEscape($job['job_type']) ?></span><?php endif; ?>
-            <?php if (!empty($job['work_mode'])): ?><span><?= applyEscape($job['work_mode']) ?></span><?php endif; ?>
-            <?php if ($job['experience_min'] !== null || $job['experience_max'] !== null): ?>
-                <span>
-                    <?php if ($job['experience_min'] !== null && $job['experience_max'] !== null): ?>
-                        <?= applyEscape($job['experience_min']) ?>–<?= applyEscape($job['experience_max']) ?> yrs experience
-                    <?php elseif ($job['experience_min'] !== null): ?>
-                        <?= applyEscape($job['experience_min']) ?>+ yrs experience
-                    <?php else: ?>
-                        Up to <?= applyEscape($job['experience_max']) ?> yrs experience
-                    <?php endif; ?>
-                </span>
-            <?php endif; ?>
-        </div>
-        <form method="post" action="apply.php#featured-jobs">
-            <input type="hidden" name="csrf_token" value="<?= applyEscape($_SESSION['apply_csrf']) ?>">
-            <input type="hidden" name="action" value="apply_job">
-            <input type="hidden" name="job_id" value="<?= (int) $job['id'] ?>">
-            <button class="apply-button" type="submit">Apply Now <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
-        </form>
-    </article>
-    <?php
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -745,7 +659,7 @@ $statusClasses = [
             </div>
             <div class="apply-category-grid">
                 <?php foreach ($categoryCards as $category): ?>
-                    <a class="apply-category-card" href="apply.php?category=<?= rawurlencode($category['value']) ?>#featured-jobs">
+                    <a class="apply-category-card" href="category_jobs.php?category=<?= rawurlencode($category['value']) ?>#category-listings">
                         <span class="apply-category-icon"><i class="fas <?= applyEscape($category['icon']) ?>" aria-hidden="true"></i></span>
                         <span class="apply-category-copy"><strong><?= applyEscape($category['title']) ?></strong><small><?= applyEscape($category['description']) ?></small></span>
                         <i class="fas fa-arrow-right apply-category-arrow" aria-hidden="true"></i>

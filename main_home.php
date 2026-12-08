@@ -21,34 +21,35 @@ $stats = [
 
 $homeBannerSlides = [
     [
-        'image' => 'assets/banners/home-slide-01.jpg',
-        'alt' => 'MPowerIn career banner featuring healthcare, business, education, and support professionals.',
+        'image' => 'assets/banners/home-slide-01-featured.png',
+        'alt' => 'Your next move starts here: explore roles, prepare, and apply for your next career step.',
     ],
     [
-        'image' => 'assets/banners/home-slide-02.jpg',
+        'image' => 'assets/banners/home-slide-02-redesigned.jpg',
         'alt' => 'Career guidance after Class 12 and graduation, covering engineering, law, commerce, medicine, defence, global careers, civil services, corporate roles, and entrepreneurship.',
     ],
     [
-        'image' => 'assets/banners/home-slide-03.jpg',
+        'image' => 'assets/banners/home-slide-03-redesigned.jpg',
         'alt' => 'MPowerIn teaching and training banner showing learning opportunities across professional fields.',
     ],
     [
-        'image' => 'assets/banners/home-slide-04.jpg',
+        'image' => 'assets/banners/home-slide-04-redesigned.jpg',
         'alt' => 'MPowerIn career opportunities for job aspirants across sectors including government, IT, healthcare, marketing, and training.',
     ],
     [
-        'image' => 'assets/banners/home-slide-05.jpg',
+        'image' => 'assets/banners/home-slide-05-redesigned.jpg',
         'alt' => 'MPowerIn recruitment banner about finding talent across healthcare and professional fields.',
     ],
     [
-        'image' => 'assets/banners/home-slide-06.jpg',
+        'image' => 'assets/banners/home-slide-06-redesigned.jpg',
         'alt' => 'MPowerIn incubator and accelerator programs for entrepreneurs and startups.',
     ],
     [
-        'image' => 'assets/banners/home-slide-07.jpg',
+        'image' => 'assets/banners/home-slide-07-redesigned.jpg',
         'alt' => 'MPowerIn banner promoting future MBA preparation.',
     ],
 ];
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -59,7 +60,7 @@ $homeBannerSlides = [
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="assets/style.css?v=home-carousel-1">
+    <link rel="stylesheet" href="assets/style.css?v=home-carousel-3">
 </head>
 <body>
     <header class="site-header">
@@ -112,11 +113,6 @@ $homeBannerSlides = [
                 <span class="home-banner-live-status" data-banner-status role="status" aria-live="polite" aria-atomic="true"></span>
                 <button class="home-banner-control" type="button" data-banner-next aria-label="Next banner">
                     <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                </button>
-                <button class="home-banner-control home-banner-pause" type="button" data-banner-toggle>
-                    <i class="fas fa-pause" data-banner-pause-icon aria-hidden="true"></i>
-                    <i class="fas fa-play" data-banner-play-icon aria-hidden="true" hidden></i>
-                    <span data-banner-toggle-label>Pause</span>
                 </button>
             </div>
         </section>
@@ -258,6 +254,6 @@ $homeBannerSlides = [
         </div>
         <div class="container footer-bottom"><span>&copy; <?= date('Y') ?> MPowerIn</span><span>All rights reserved</span></div>
     </footer>
-    <script src="assets/home-banner.js?v=1" defer></script>
+    <script src="assets/home-banner.js?v=3" defer></script>
 </body>
 </html>

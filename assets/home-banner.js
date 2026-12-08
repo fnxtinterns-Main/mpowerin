@@ -5,19 +5,15 @@
   const slides = Array.from(carousel.querySelectorAll('[data-home-banner-slide]'));
   const previousButton = carousel.querySelector('[data-banner-previous]');
   const nextButton = carousel.querySelector('[data-banner-next]');
-  const toggleButton = carousel.querySelector('[data-banner-toggle]');
   const currentLabel = carousel.querySelector('[data-banner-current]');
   const liveStatus = carousel.querySelector('[data-banner-status]');
-  const pauseIcon = carousel.querySelector('[data-banner-pause-icon]');
-  const playIcon = carousel.querySelector('[data-banner-play-icon]');
-  const toggleLabel = carousel.querySelector('[data-banner-toggle-label]');
 
-  if (slides.length < 2 || !previousButton || !nextButton || !toggleButton || !currentLabel || !liveStatus) return;
+  if (slides.length < 2 || !previousButton || !nextButton || !currentLabel || !liveStatus) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let currentIndex = 0;
-  let manuallyPaused = reducedMotion.matches;
   let pointerIsOver = false;
+  let focusIsWithin = false;
   let timer = null;
 
   const stopRotation = () => {
@@ -27,18 +23,10 @@
     }
   };
 
-  const updateToggle = () => {
-    const shouldPause = !manuallyPaused;
-    toggleButton.setAttribute('aria-label', shouldPause ? 'Pause automatic banner rotation' : 'Play automatic banner rotation');
-    toggleLabel.textContent = shouldPause ? 'Pause' : 'Play';
-    pauseIcon.hidden = !shouldPause;
-    playIcon.hidden = shouldPause;
-  };
-
   const updateRotation = () => {
     stopRotation();
-    if (!manuallyPaused && !pointerIsOver && !document.hidden) {
-      timer = window.setInterval(() => showSlide(currentIndex + 1, false), 6000);
+    if (!reducedMotion.matches && !pointerIsOver && !focusIsWithin && !document.hidden) {
+      timer = window.setInterval(() => showSlide(currentIndex + 1, false), 5000);
     }
   };
 
@@ -66,11 +54,6 @@
 
   previousButton.addEventListener('click', () => showSlide(currentIndex - 1, true));
   nextButton.addEventListener('click', () => showSlide(currentIndex + 1, true));
-  toggleButton.addEventListener('click', () => {
-    manuallyPaused = !manuallyPaused;
-    updateToggle();
-    updateRotation();
-  });
   carousel.addEventListener('mouseenter', () => {
     pointerIsOver = true;
     stopRotation();
@@ -79,17 +62,20 @@
     pointerIsOver = false;
     updateRotation();
   });
+  carousel.addEventListener('focusin', () => {
+    focusIsWithin = true;
+    stopRotation();
+  });
+  carousel.addEventListener('focusout', event => {
+    focusIsWithin = carousel.contains(event.relatedTarget);
+    if (!focusIsWithin) updateRotation();
+  });
   document.addEventListener('visibilitychange', updateRotation);
 
   if (typeof reducedMotion.addEventListener === 'function') {
-    reducedMotion.addEventListener('change', event => {
-      if (event.matches) manuallyPaused = true;
-      updateToggle();
-      updateRotation();
-    });
+    reducedMotion.addEventListener('change', updateRotation);
   }
 
   carousel.classList.add('is-enhanced');
-  updateToggle();
   updateRotation();
 })();
